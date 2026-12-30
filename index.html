@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Год в кадрах — видеоконструктор</title>
+<style>
+:root{--bg:#0c0d13;--panel:#171923;--panel2:#202331;--text:#f5f5f7;--muted:#a6a9b8;--accent:#ff6d91;--accent2:#9d83ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#28203c 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,Arial,sans-serif}
+header{padding:25px max(20px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.logo{font-weight:800;font-size:20px;letter-spacing:.2px}.logo span{color:var(--accent)}.tag{color:var(--muted);font-size:13px}
+main{max-width:1180px;margin:28px auto;padding:0 20px 60px}.intro{margin-bottom:25px}.intro h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0 0 10px}.intro p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(310px,.9fr);gap:20px;align-items:start}
+.panel{background:linear-gradient(145deg,#1a1c28,#141620);border:1px solid #ffffff14;border-radius:20px;padding:20px;box-shadow:0 18px 50px #0003}
+.panel h2{font-size:17px;margin:0 0 15px}.section{padding:17px 0;border-top:1px solid #ffffff12}.section:first-of-type{border-top:0;padding-top:0}
+label{display:block;color:#d9dbe4;font-size:13px;margin-bottom:7px}input[type=text],input[type=number],select,textarea{width:100%;background:#0f111a;color:var(--text);border:1px solid #ffffff20;border-radius:10px;padding:11px 12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.hint{font-size:12px;color:var(--muted);margin-top:7px}
+#files{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.drop{border:1.5px dashed #ffffff35;border-radius:14px;padding:20px;text-align:center;background:#ffffff05;cursor:pointer}.drop strong{display:block;margin-bottom:4px}.drop small{color:var(--muted)}
+button{border:0;border-radius:11px;padding:11px 15px;background:var(--panel2);color:var(--text);font:600 14px inherit;cursor:pointer}button:hover{filter:brightness(1.15)}button.primary{background:linear-gradient(100deg,var(--accent),#ff9b79);color:#24121a}button:disabled{opacity:.45;cursor:not-allowed}
+.preview-wrap{display:flex;justify-content:center;padding:8px 0 15px}.preview{width:min(100%,330px);aspect-ratio:9/16;background:linear-gradient(145deg,#342a51,#10131d);border-radius:20px;overflow:hidden;position:relative;box-shadow:0 15px 40px #0008;display:flex;align-items:center;justify-content:center}
+#stage{width:100%;height:100%;object-fit:cover}.overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:25px 20px;background:linear-gradient(transparent 45%,#0009);pointer-events:none;text-align:center}
+#previewTitle{font-size:27px;line-height:1.1;font-weight:850;text-shadow:0 2px 12px #0009;white-space:pre-wrap}#previewSub{font-size:13px;margin-top:10px;text-shadow:0 1px 8px #000}
+.empty{color:#c8c5d4;text-align:center;padding:20px}.empty .emoji{font-size:40px;margin-bottom:10px}
+.media-list{display:grid;gap:8px;margin-top:12px}.media-item{display:flex;align-items:center;gap:10px;padding:8px;background:#ffffff08;border-radius:11px}.thumb{width:44px;height:54px;border-radius:7px;object-fit:cover;background:#333}.media-name{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.media-item button{padding:6px 9px;font-size:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1}.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}
+.progress{height:5px;background:#ffffff18;border-radius:8px;overflow:hidden;margin-top:8px}.progress>div{height:100%;width:0;background:var(--accent);transition:width .2s}
+footer{max-width:1180px;margin:auto;padding:0 20px 30px;color:#777b8c;font-size:12px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.preview{width:min(78vw,330px)}header{padding:18px 20px}.tag{display:none}}
+
+.intro-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}.intro-card{background:#ffffff08;border:1px solid #ffffff18;border-radius:12px;overflow:hidden;padding:6px;min-width:0}.intro-card video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block;background:linear-gradient(145deg,#242034,#11121a)}.intro-card button{width:100%;padding:7px 4px;margin-top:6px;font-size:11px}.intro-card small{display:block;color:var(--muted);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}@media(max-width:430px){.intro-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="logo">год<span>вкадрах</span> ✦</div><div class="tag">Твой год. Твои моменты. Одно видео.</div></header>
+<main>
+ <div class="intro"><h1>Собери свой год<br>в одном видео</h1><p>Добавь любимые фото, выбери оформление и создай вертикальный ролик для Instagram Reels.</p></div>
+ <div class="layout">
+  <section class="panel">
+   <h2>① Наполни видео</h2>
+   <div class="section">
+    <label>Фотографии и видео</label>
+    <label class="drop" for="files"><strong>＋ Добавить моменты</strong><small>Выбери несколько фото или видео с устройства</small></label>
+    <input id="files" type="file" accept="image/*,video/*,.jpg,.jpeg,.png,.webp,.heic,.heif,.mp4,.mov,.webm,.m4v" multiple>
+    <div class="hint">Поддерживаются JPG, PNG, WEBP и видеофайлы. Файлы обрабатываются прямо в браузере.</div>
+    <div id="mediaList" class="media-list"></div>
+   </div>
+
+   <div class="section"><h2>🎬 Видеозаставка в начале</h2><label>Выбери одну из 30 встроенных заставок</label><div class="hint">Нажми «Добавить в начало». Заставка станет первым фрагментом ролика.</div><div id="introGallery" class="intro-gallery"></div><div style="margin-top:15px"><label for="customIntro">Или загрузи свою заставку</label><input id="customIntro" type="file" accept="video/mp4,video/webm,video/quicktime,video/*"><div class="hint">Поддерживаются MP4, MOV и WebM. Собственный ролик будет добавлен в самое начало.</div></div></div>
+   <div class="section">
+    <div class="row"><div><label for="year">Год</label><input id="year" type="text" value="2026" maxlength="12"></div><div><label for="duration">Секунд на кадр</label><input id="duration" type="number" value="2.5" min="1" max="8" step=".5"></div></div>
+    <div style="margin-top:13px"><label for="headline">Главная надпись</label><input id="headline" type="text" value="Мой 2026 год"></div>
+    <div style="margin-top:13px"><label for="subtitle">Подпись</label><input id="subtitle" type="text" value="Столько всего было… ❤️"></div>
+   </div>
+   <div class="section">
+    <label for="theme">Стиль видео</label><select id="theme"><option value="dream">Нежный — розовый и сиреневый</option><option value="night">Ночной — тёмный и кинематографичный</option><option value="sun">Тёплый — закатные оттенки</option><option value="clean">Минимализм — чистый и светлый</option></select>
+    <div class="hint">Формат 9:16 — подходит для Instagram Reels и Stories.</div>
+   </div>
+   <div class="section">
+    <label for="music">Отдельная аудиодорожка</label><input id="music" type="file" accept="audio/*">
+    <div class="hint">Добавь отдельный MP3, WAV, M4A или другой аудиофайл. Он будет звучать поверх фотографий и видеоклипов на протяжении ролика.</div>
+   </div>
+  </section>
+  <section class="panel">
+   <h2>② Предпросмотр</h2>
+   <div class="preview-wrap"><div class="preview"><canvas id="stage" width="1080" height="1920"></canvas><div class="overlay"><div id="previewTitle">Мой 2026 год</div><div id="previewSub">Столько всего было… ❤️</div></div></div></div>
+   <div class="actions"><button id="prev">← Назад</button><button id="play" class="primary">▶ Просмотр</button><button id="next">Вперёд →</button></div>
+   <div class="hint" id="counter" style="text-align:center;margin:10px 0 15px">Добавь фото или видео, чтобы начать</div>
+   <div class="section">
+    <h2>③ Создай ролик</h2>
+    <button id="export" class="primary" style="width:100%">⬇ Экспортировать MP4 · Full HD</button>
+    <div class="progress"><div id="bar"></div></div>
+    <div id="status" class="status">Готово к созданию видео.</div>
+    <div class="hint">Экспорт: MP4 (H.264 + AAC), вертикальный Full HD 1080 × 1920. При первом экспорте браузер загрузит FFmpeg WebAssembly; потребуется интернет.</div>
+   </div>
+  </section>
+ </div>
+</main>
+<footer>Все материалы обрабатываются на твоём устройстве. Для MP4-конвертации FFmpeg загружается из интернета; исходные фото и видео на сервер не отправляются. Для длинных роликов используй файлы умеренного размера.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$('stage'),ctx=canvas.getContext('2d');
+ctx.scale(1.5,1.5);
+let items=[],index=0,playing=false,playTimer=null,objects=[],musicUrl=null;
+const themes={dream:['#30213e','#d76b91','#f6c2d5'],night:['#090d1b','#53617e','#d8e1ff'],sun:['#492b28','#d8794d','#ffe0a8'],clean:['#e8e4df','#b9a99b','#29252a']};
+function fitText(text,max,font){ctx.font=font;while(ctx.measureText(text).width>max&&parseFloat(font)>22){font=font.replace(/\d+px/,m=>(parseInt(m)-2)+'px');ctx.font=font}return font}
+function draw(){
+ const [a,b,c]=themes[$('theme').value];ctx.fillStyle=a;ctx.fillRect(0,0,1080,1920);
+ const item=items[index];
+ if(item){
+  if(item.type==='image'){const im=item.el;const scale=Math.max(720/im.width,1280/im.height),w=im.width*scale,h=im.height*scale;ctx.drawImage(im,(720-w)/2,(1280-h)/2,w,h)}
+  else {const v=item.el;if(v.readyState>=2){const scale=Math.max(720/v.videoWidth,1280/v.videoHeight),w=v.videoWidth*scale,h=v.videoHeight*scale;ctx.drawImage(v,(720-w)/2,(1280-h)/2,w,h)}}
+ }else{
+  const g=ctx.createLinearGradient(0,0,720,1280);g.addColorStop(0,b);g.addColorStop(1,a);ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920);
+  ctx.textAlign='center';ctx.fillStyle=c;ctx.font='100px system-ui';ctx.fillText('✦',360,570);
+  ctx.font='bold 48px system-ui';ctx.fillText('ТВОЙ ГОД',360,680);
+ }
+ const grad=ctx.createLinearGradient(0,650,0,1280);grad.addColorStop(0,'transparent');grad.addColorStop(1,'#000b');ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1920);
+ ctx.textAlign='center';ctx.fillStyle='#fff';ctx.shadowColor='#0009';ctx.shadowBlur=12;
+ const title=$('headline').value||'Мой год';ctx.font=fitText(title,640,'bold 66px system-ui');ctx.fillText(title,360,1110);
+ ctx.font='30px system-ui';ctx.fillText($('subtitle').value||$('year').value,360,1170);ctx.shadowBlur=0;
+ $('previewTitle').style.display='none';$('previewSub').style.display='none';
+ $('counter').textContent=items.length?`Кадр ${index+1} из ${items.length}`:'Добавь фото или видео, чтобы начать';
+}
+function update(){ $('previewTitle').textContent=$('headline').value;$('previewSub').textContent=$('subtitle').value;draw()}
+function stop(){playing=false;clearInterval(playTimer);$('play').textContent='▶ Просмотр'}
+const introNames=['Киноплёнка', 'Золотое сияние', 'Ночной город', 'Розовая дымка', 'Звёздная пыль', 'Световые линии', 'Перелистывание', 'Билет в прошлое', 'Полароид', 'Архив воспоминаний', 'Плёночные кадры', 'Винтажный свет', 'Минимализм', 'Чистый свет', 'Градиент', 'Мягкие круги', 'Линии времени', 'Тихий рассвет', 'Конфетти', 'Фейерверк', 'Вспышки камеры', 'Блёстки', 'Неоновые импульсы', 'Праздничный свет', 'Следующая глава', 'Открывающаяся дверь', 'Волны', 'Орбиты', 'Лепестки', 'Новая история'];
+function loadVideoItem(fileOrUrl,name,isIntro=true){return new Promise((resolve,reject)=>{const url=typeof fileOrUrl==='string'?fileOrUrl:URL.createObjectURL(fileOrUrl);const v=document.createElement('video');v.src=url;v.muted=true;v.playsInline=true;v.preload='metadata';const timer=setTimeout(()=>{URL.revokeObjectURL(url);reject(new Error('Видео слишком долго загружается'))},20000);v.onloadedmetadata=()=>{clearTimeout(timer);if(!v.videoWidth||!v.videoHeight){URL.revokeObjectURL(url);reject(new Error('Некорректный видеофайл'));return}resolve({type:'video',el:v,url,name,isIntro})};v.onerror=()=>{clearTimeout(timer);URL.revokeObjectURL(url);reject(new Error('Не удалось открыть видео. Используй MP4, MOV или WebM.'))}})}
+function addIntroItem(item){const old=items.findIndex(x=>x.isIntro);if(old>=0){URL.revokeObjectURL(items[old].url);items.splice(old,1)}items.unshift(item);index=0;renderList();draw();$('status').textContent='Заставка добавлена в начало видео.'}
+function buildIntroGallery(){
+ const host=$('introGallery');
+ const observer=('IntersectionObserver' in window)?new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;
+   const v=entry.target;
+   if(!v.src&&v.dataset.src){v.src=v.dataset.src;v.preload='metadata';v.load()}
+   observer.unobserve(v);
+  });
+ },{rootMargin:'220px 0px',threshold:0.01}):null;
+ introNames.forEach((name,i)=>{
+  const card=document.createElement('div');card.className='intro-card';
+  const v=document.createElement('video');
+  const introUrl=`assets/intros/intro-${String(i+1).padStart(2,'0')}.mp4`;
+  v.dataset.src=introUrl;v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';
+  v.addEventListener('mouseenter',()=>{
+   if(!v.src){v.src=introUrl;v.preload='metadata';v.load()}
+   v.play().catch(()=>{});
+  });
+  v.addEventListener('mouseleave',()=>{v.pause();try{v.currentTime=0}catch(e){}});
+  const label=document.createElement('small');label.textContent=String(i+1).padStart(2,'0')+'. '+name;
+  const b=document.createElement('button');b.textContent='＋ Добавить в начало';
+  b.onclick=async()=>{
+   b.disabled=true;
+   try{addIntroItem(await loadVideoItem(introUrl,`Встроенная заставка ${i+1}: ${name}`,true))}
+   catch(e){$('status').textContent=e.message}
+   finally{b.disabled=false}
+  };
+  card.append(v,label,b);host.append(card);
+  if(observer)observer.observe(v);
+  else {v.src=introUrl;v.preload='metadata';}
+ });
+}
+$('customIntro').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;$('status').textContent='Загружаю собственную заставку…';try{addIntroItem(await loadVideoItem(f,f.name,true))}catch(err){$('status').textContent=err.message}e.target.value=''})
+
+function step(n){if(!items.length)return;index=(index+n+items.length)%items.length;draw()}
+$('files').addEventListener('change', async (e) => {
+ const selected = Array.from(e.target.files || []);
+ if (!selected.length) return;
+ const status = $('status');
+ status.textContent = `Загружаю файлы: ${selected.length}…`;
+ let added = 0;
+ for (const f of selected) {
+  const url = URL.createObjectURL(f);
+  try {
+   if (f.type.startsWith('image/') || /\.(jpe?g|png|gif|webp|bmp|avif)$/i.test(f.name)) {
+    const im = new Image();
+    im.src = url;
+    if (im.decode) await im.decode();
+    else await new Promise((resolve, reject) => { im.onload = resolve; im.onerror = reject; });
+    if (!im.naturalWidth || !im.naturalHeight) throw new Error('Формат изображения не поддерживается браузером');
+    items.push({type:'image', el:im, url, name:f.name});
+    added++;
+   } else if (f.type.startsWith('video/') || /\.(mp4|mov|webm|m4v|3gp|mkv)$/i.test(f.name)) {
+    const v = document.createElement('video');
+    v.src = url; v.muted = true; v.playsInline = true; v.preload = 'metadata';
+    await new Promise((resolve, reject) => {
+     const timer = setTimeout(() => reject(new Error('Видео слишком долго загружается')), 20000);
+     v.onloadedmetadata = () => { clearTimeout(timer); resolve(); };
+     v.onerror = () => { clearTimeout(timer); reject(new Error('Не удалось открыть видео')); };
+    });
+    items.push({type:'video', el:v, url, name:f.name});
+    added++;
+   } else {
+    URL.revokeObjectURL(url);
+   }
+  } catch (err) {
+   console.warn('Не удалось загрузить файл:', f.name, err);
+   URL.revokeObjectURL(url);
+  }
+ }
+ renderList(); index = 0; draw();
+ status.textContent = added ? `Добавлено файлов: ${added}${added < selected.length ? `. Не удалось открыть: ${selected.length-added}` : ''}.` : 'Не удалось открыть выбранные файлы. Попробуй JPG, PNG или MP4.';
+ e.target.value = '';
+});
+function renderList(){
+ $('mediaList').innerHTML='';
+ items.forEach((it,i)=>{const d=document.createElement('div');d.className='media-item';const img=document.createElement('img');img.className='thumb';if(it.type==='image')img.src=it.url;else{img.src='';img.style.background='linear-gradient(135deg,#55416d,#171923)'}const name=document.createElement('div');name.className='media-name';name.textContent=(i+1)+'. '+(it.isIntro?'🎬 Заставка · ':'')+it.name;const up=document.createElement('button');up.textContent='↑';up.disabled=i===0;up.onclick=()=>move(i,-1);const down=document.createElement('button');down.textContent='↓';down.disabled=i===items.length-1;down.onclick=()=>move(i,1);const del=document.createElement('button');del.textContent='✕';del.onclick=()=>remove(i);d.append(img,name,up,down,del);$('mediaList').append(d)});
+}
+function move(i,n){[items[i],items[i+n]]=[items[i+n],items[i]];index=i+n;renderList();draw()}
+function remove(i){URL.revokeObjectURL(items[i].url);items.splice(i,1);index=Math.max(0,Math.min(index,items.length-1));renderList();draw()}
+$('prev').onclick=()=>{stop();step(-1)};$('next').onclick=()=>{stop();step(1)};
+$('play').onclick=()=>{if(!items.length)return;if(playing){stop();return}playing=true;$('play').textContent='Ⅱ Пауза';playTimer=setInterval(()=>step(1),Math.max(1000,Number($('duration').value)*1000))};
+['headline','subtitle','year','theme'].forEach(id=>$(id).addEventListener('input',update));
+$('music').addEventListener('change',e=>{if(musicUrl)URL.revokeObjectURL(musicUrl);musicUrl=e.target.files[0]?URL.createObjectURL(e.target.files[0]):null});
+let ffmpegInstance=null;
+async function getFFmpeg(setStatus){
+ if(ffmpegInstance)return ffmpegInstance;
+ setStatus('Загрузка видеоконвертера FFmpeg… При первом запуске это может занять некоторое время.');
+ // Verify that the local FFmpeg wrapper and its module-worker dependencies exist.
+ const required=['index.js','classes.js','worker.js','const.js','errors.js','utils.js','types.js'];
+ for(const file of required){
+  const url=new URL('assets/ffmpeg/'+file,document.baseURI);
+  const response=await fetch(url,{method:'HEAD',cache:'no-store'});
+  if(!response.ok) throw new Error('Не найден файл '+file+' (HTTP '+response.status+'). Проверь папку assets/ffmpeg.');
+ }
+ const {FFmpeg}=await import('./assets/ffmpeg/index.js');
+ const {toBlobURL}=await import('https://unpkg.com/@ffmpeg/util@0.12.2/dist/esm/index.js');
+ const ffmpeg=new FFmpeg();
+ ffmpeg.on('log',({message})=>{ if(message) console.debug('[FFmpeg]',message); });
+ ffmpeg.on('progress',({progress})=>{
+   if(Number.isFinite(progress)) $('bar').style.width=Math.min(99,Math.max(0,progress*100))+'%';
+ });
+ // This is a module worker, so use the ESM core build (not the UMD build).
+ const base='https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm';
+ const classWorkerURL=new URL('assets/ffmpeg/worker.js',document.baseURI).href;
+ const [coreURL,wasmURL]=await Promise.all([
+  toBlobURL(base+'/ffmpeg-core.js','text/javascript'),
+  toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')
+ ]);
+ await ffmpeg.load({classWorkerURL,coreURL,wasmURL});
+ ffmpegInstance=ffmpeg;
+ return ffmpeg;
+}
+$('export').onclick=async()=>{
+ if(!items.length){$('status').textContent='Сначала добавь хотя бы одно фото или видео.';return}
+ if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='Запись видео не поддерживается этим браузером. Попробуй последнюю версию Chrome.';return}
+ stop();
+ const btn=$('export');btn.disabled=true;$('status').textContent='Подготовка видеоряда…';$('bar').style.width='0%';
+ const fps=30,stream=canvas.captureStream(fps),chunks=[];
+ let audioCtx=null,audioEl=null,source=null;
+ try{
+  // Add the selected independent audio track to the video stream.
+  if(musicUrl&&window.AudioContext){
+   audioCtx=new AudioContext();
+   audioEl=new Audio(musicUrl);audioEl.loop=true;
+   source=audioCtx.createMediaElementSource(audioEl);
+   const dest=audioCtx.createMediaStreamDestination();
+   source.connect(dest);source.connect(audioCtx.destination);
+   dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+   await audioCtx.resume();await audioEl.play();
+  }
+  const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8000000}:undefined);
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const finished=new Promise(resolve=>rec.onstop=resolve);
+  rec.start(500);
+  const seconds=Math.max(1,Math.min(8,Number($('duration').value)||2.5));
+  for(let i=0;i<items.length;i++){
+   index=i;const it=items[i];draw();
+   if(it.type==='video'){
+    it.el.currentTime=0;
+    await it.el.play().catch(()=>{});
+    const start=performance.now();
+    while(performance.now()-start<seconds*1000){draw();await new Promise(r=>setTimeout(r,33))}
+    it.el.pause();
+   }else{
+    const start=performance.now();
+    while(performance.now()-start<seconds*1000){await new Promise(r=>setTimeout(r,100))}
+   }
+   $('bar').style.width=((i+1)/items.length*45)+'%';
+   $('status').textContent=`Сборка видеоряда: ${i+1} из ${items.length}`;
+  }
+  rec.stop();await finished;
+  stream.getTracks().forEach(t=>t.stop());
+  if(audioEl)audioEl.pause();
+  if(audioCtx)await audioCtx.close();
+
+  $('status').textContent='Подготовка MP4…';
+  const webmBlob=new Blob(chunks,{type:'video/webm'});
+  if(!webmBlob.size)throw new Error('Не удалось создать временный видеоролик.');
+  const ffmpeg=await getFFmpeg(msg=>$('status').textContent=msg);
+  $('status').textContent='Конвертация в MP4 (H.264 + AAC)…';
+  const inputData=new Uint8Array(await webmBlob.arrayBuffer());
+  await ffmpeg.writeFile('input.webm',inputData);
+  const args=['-i','input.webm'];
+  if(musicUrl){
+   // The soundtrack was already mixed into the captured stream.
+   args.push('-c:v','libx264','-preset','ultrafast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','output.mp4');
+  }else{
+   args.push('-c:v','libx264','-preset','ultrafast','-crf','20','-pix_fmt','yuv420p','-an','-movflags','+faststart','output.mp4');
+  }
+  await ffmpeg.exec(args);
+  const output=await ffmpeg.readFile('output.mp4');
+  const mp4Blob=new Blob([output.buffer],{type:'video/mp4'});
+  const url=URL.createObjectURL(mp4Blob),a=document.createElement('a');
+  a.href=url;a.download=`year-recap-${$('year').value||'video'}.mp4`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  $('bar').style.width='100%';
+  $('status').textContent=`Готово! MP4 сохранён (${(mp4Blob.size/1024/1024).toFixed(1)} МБ).`;
+  await ffmpeg.deleteFile('input.webm').catch(()=>{});
+  await ffmpeg.deleteFile('output.mp4').catch(()=>{});
+ }catch(err){
+  console.error(err);
+  $('status').textContent='Ошибка экспорта MP4: '+(err&&err.message?err.message:'попробуй Chrome и файлы меньшего размера.');
+ }finally{btn.disabled=false}
+};
+buildIntroGallery();
+draw();
+</script>
+</body>
+</html>
